@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #fbead6;
+min-height: 2000px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #d698a0;
+    padding: 15px 50px;
+    border-bottom: 4px solid #f3e0e3;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img{
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #faebd7;
+}
+
+.trium {
+ width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.trium img{
+max-width: 600px;
+    width: 150%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    margin-top: 5%;
+}
+
+.sessao-atividade1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 20px;
+    gap: 50px;
+    color: #c87a82;
+}
+
+.atividade1-texto {
+    flex: 1;
+}
+
+.atividade1-titulo {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.atividade1-paragrafo {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.atividade1-habilidade strong {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.atividade1-midia {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.atividade1-imagem {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.btn-saiba-mais {
+    background-color: #e0b8b3;
+    color: #c87a82;
+    text-decoration: none;
+    padding: 8px 25px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-saiba-mais:hover {
+    background-color: #d2a4a0;
+    transform: scale(1.05);
+}
+
+.icone-link {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #c87a82;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 768px) {
+    .sessao-atividade1 {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+}
+
+.titulo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto 20px;
+    max-width: 90%;
+    text-align: center;
+    width: 800px;
+}
+
+.titulo img {
+    max-width: 100%;
+    height: auto;
+}
+
+.tri-botao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 30px auto 60px;
+    flex-wrap: wrap;
+}
+
+.materia-btn {
+    display: inline-block;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.materia-btn img {
+    width: 200px;
+    height: auto;
+    display: block;
+}
+
+.materia-btn:hover {
+    transform: translateY(-6px);
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    .tri-botao {
+        gap: 16px;
+    }
+
+    .materia-btn img {
+        width: 70px;
+    }
+}
