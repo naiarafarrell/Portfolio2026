@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Naiara</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ============================================================
+           VARIÁVEIS CSS – paleta e tipografia
+        ============================================================ */
+        :root {
+            --bg:           #fbead6;          /* fundo rosa pastel suave      */
+            --rosa-suave:   #E8A0AE;          /* rosa médio – títulos         */
+            --rosa-escuro:  #C9667A;          /* rosa forte – botões/hover    */
+            --rosa-claro:   #FAD4DA;          /* rosa clarinho – cartões      */
+            --verde-suave:  #8BAF8D;          /* verde sage – subtítulos      */
+            --verde-claro:  #C7DCC8;          /* verde claro – detalhes       */
+            --texto:        #5A3E41;          /* marrom-rosado – texto geral  */
+            --texto-leve:   #9E7B80;          /* texto secundário             */
+            --borda:        #F2C4CC;          /* borda dos cartões            */
+            --sombra:       rgba(200, 100, 120, 0.10);
+
+            --fonte-script:  'Dancing Script', cursive;
+            --fonte-serif:   'Playfair Display', serif;
+            --fonte-corpo:   'Lato', sans-serif;
+        }
+
+        /* ============================================================
+           RESET BÁSICO
+        ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--texto);
+            font-family: var(--fonte-corpo);
+            font-weight: 300;
+            line-height: 1.6;
+            background-image:
+                radial-gradient(circle at 20% 10%, rgba(232,160,174,0.18) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(139,175,141,0.12) 0%, transparent 45%);
+        }
+
+        /* ============================================================
+           CABEÇALHO DA SEÇÃO
+        ============================================================ */
+        .cert-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 72px 24px 40px;
+        }
+
+        .cert-title-img {
+            max-width: 100%;
+            width: 600px;
+            height: auto;
+            margin-bottom: 20px;
+            display: block;
+            animation: fadeDown 0.8s ease both;
+        }
+
+        .cert-header p {
+            font-family: var(--fonte-serif);
+            font-style: italic;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--verde-suave);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: 0;
+            animation: fadeDown 0.8s 0.15s ease both;
+            text-align: center;
+        }
+
+        /* ============================================================
+           GRADE DE CERTIFICADOS
+        ============================================================ */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 24px 80px; /* Adicionado padding inferior para fechar a página */
+        }
+
+        .cert-card {
+            background: #fff9fa;
+            border: 1.5px solid var(--borda);
+            border-radius: 28px;
+            padding: 36px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            position: relative;
+            box-shadow: 0 4px 20px var(--sombra);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+            animation: fadeUp 0.7s ease both;
+            overflow: hidden;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 32px rgba(200, 100, 120, 0.18);
+        }
+
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            right: -1px;
+            width: 42px;
+            height: 42px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M10 10 Q25 2 40 10 Q32 25 25 25 Q18 25 10 10Z' fill='%23FAD4DA' opacity='.6'/%3E%3Cpath d='M40 10 Q48 25 40 40 Q25 32 25 25 Q25 18 40 10Z' fill='%23F2C4CC' opacity='.5'/%3E%3Ccircle cx='25' cy='25' r='4' fill='%23E8A0AE' opacity='.7'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .cert-card:hover::after { opacity: 1; }
+
+        .cert-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rosa-claro) 0%, var(--verde-claro) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+        }
+        .cert-icon svg { width: 26px; height: 26px; }
+
+        .cert-name {
+            font-family: var(--fonte-serif);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--texto);
+            line-height: 1.35;
+        }
+
+        .cert-meta {
+            font-size: 0.8rem;
+            color: var(--texto-leve);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .btn-pdf {
+            margin-top: 8px;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 50px;
+            border: 1.5px solid var(--rosa-suave);
+            background: transparent;
+            color: var(--rosa-escuro);
+            font-family: var(--fonte-corpo);
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+        .btn-pdf:hover {
+            background: var(--rosa-suave);
+            color: #fff;
+            transform: scale(1.04);
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .cert-grid { gap: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="fotos/logonai.png" alt="logotipo naiara alicia">
+        </div>
+        <ul class="nav-links">
+            <li><a href="maissobre.html">Sobre mim</a></li>
+            <li><a href="#ensino-medio">Ensino médio</a></li>
+            <li><a href="#ensino-tecnico">Ensino técnico</a></li>
+            <li><a href="#curriculo">Curriculo</a></li>
+            <li><a href="certificado.html">Certificados</a></li>
+        </ul>
+    </nav>
+
+    <header class="cert-header">
+        <img src="fotos/certificados.png" alt="Título Certificados" class="cert-title-img">
+    </header>
+
+    <main>
+        <section class="cert-grid" aria-label="Lista de certificados">
+
+            <article class="cert-card">
+                <div class="cert-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="4" width="18" height="13" rx="2" stroke="#C9667A" stroke-width="1.5"/>
+                        <path d="M8 17v3l4-2 4 2v-3" stroke="#8BAF8D" stroke-width="1.5" stroke-linejoin="round"/>
+                        <circle cx="12" cy="10" r="3" stroke="#C9667A" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <p class="cert-name">Contraturno Teens</p>
+                <p class="cert-meta">Sesi Senai · 21/08/2024 a 06/11/2024</p>
+                <a href="https://drive.google.com/file/d/1FM2rc_cblJKTAUg3psa1Lh1I-j40Rnw8/view" class="btn-pdf" download>↓ Baixar PDF</a>
+            </article>
+
+            <article class="cert-card">
+                <div class="cert-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23 19C23 20.1046 22.1046 21 21 21H3C1.89543 21 1 20.1046 1 19V8C1 6.89543 1.89543 6 3 6H7L9 3H15L17 6H21C22.1046 6 23 6.89543 23 8V19Z" stroke="#C9667A" stroke-width="1.5" stroke-linejoin="round"/>
+                        <circle cx="12" cy="13" r="4" stroke="#8BAF8D" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <p class="cert-name">SIEM - Midias internacionais</p>
+                <p class="cert-meta">UFSC · 2026</p>
+                <a href="#" class="btn-pdf" download>↓ Baixar PDF</a>
+            </article>
+
+        </section>
+    </main>
+
+</body>
+</html>

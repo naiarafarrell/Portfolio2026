@@ -1,0 +1,892 @@
+
+/* Reseta as margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #fbead6;
+min-height: 2000px;
+}
+
+/* Estilo principal da barra de navegação */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Separa a logo dos links */
+    align-items: center; /* Centraliza os itens verticalmente */
+    background-color: #d698a0; /* Cor de fundo rosa antigo */
+    padding: 15px 50px;
+    
+    /* Cria aquela faixinha clara que aparece na parte de baixo da foto */
+    border-bottom: 4px solid #f3e0e3; 
+}
+
+/* Estilo da Logo */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img{
+    height: 50px; /* Define uma altura fixa para a imagem */
+    width: auto; /* Mantém a proporção da imagem */
+    display: block;
+}
+
+/* Lista de links */
+.nav-links {
+    list-style: none; /* Remove as bolinhas da lista */
+    display: flex;
+    gap: 30px; /* Espaço entre os links */
+}
+
+/* Estilo do texto dos links */
+.nav-links a {
+    text-decoration: none; /* Remove o sublinhado */
+    color: #ffffff; /* Cor branca do texto */
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease; /* Transição suave no hover */
+}
+
+/* Efeito ao passar o mouse por cima dos links (opcional, para dar interatividade) */
+.nav-links a:hover {
+    color: #faebd7; 
+}
+
+.inicio {
+  display: flex;
+  align-items: center;       /* Centraliza verticalmente */
+  justify-content: center;   /* Centraliza horizontalmente */
+  
+  /* Dica: se quiser que a imagem fique no meio exato da tela toda, 
+     descomente a linha abaixo para que o container ocupe 100% da altura: */
+  /* height: 100vh; */ 
+}
+
+.inicio img {
+  width: 1000px;
+  margin-top: 8%;
+  /* Removido o align-items daqui */
+}
+
+.sobre-mim {
+  display: flex;
+  align-items: center;       /* Centraliza verticalmente */
+  justify-content: center;   /* Centraliza horizontalmente */
+  
+  /* Dica: se quiser que a imagem fique no meio exato da tela toda, 
+     descomente a linha abaixo para que o container ocupe 100% da altura: */
+  /* height: 100vh; */ 
+}
+
+.sobre-mim img {
+  width: 1000px;
+  margin-top: 10%;
+  /* Removido o align-items daqui */
+}
+
+/* Container principal do botão com tamanho reduzido */
+.btn-saiba-mais {
+    display: inline-flex;
+    align-items: center;
+    background-color: #e4c3b8; 
+    color: #bc7281; 
+    padding: 6px 20px 6px 8px; /* Diminuímos o espaço interno */
+    border-radius: 50px; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px; /* Letra menor (antes era 20px) */
+    gap: 8px; /* Espaço menor entre o círculo e o texto */
+    cursor: pointer; 
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Efeito suave ao passar o mouse continua o mesmo */
+.btn-saiba-mais:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* Círculo em volta do ícone menor */
+.icone-circulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; /* Círculo menor (antes era 38px) */
+    height: 28px;
+    border: 2px solid #bc7281; 
+    border-radius: 50%;
+}
+
+/* Ajuste no desenho do ícone */
+.icone-circulo svg {
+  width: 14px; /* Ícone menor (antes era 18px) */
+    height: 14px;
+    transform: rotate(45deg);
+}
+
+/* Ajuste fino na espessura do texto continua igual */
+.texto {
+    font-weight: 500;
+    letter-spacing: 1px; 
+}
+
+.container-botao {
+    display: flex;
+    justify-content: center; /* É isso aqui que joga o botão para o meio! */
+    width: 100%; /* Garante que a caixa ocupe a tela toda de um lado ao outro */
+    margin-top: 30px; /* Dá um espaço para ele não ficar grudado no quadro "Sobre mim" */
+    margin-bottom: 30px; /* Dá um respiro na parte de baixo da tela */
+}
+
+.materia-ensino-medio{
+width: 100%;          /* Faz o container ocupar a largura toda */
+    display: flex;        /* Usa flexbox para centralizar o conteúdo */
+    justify-content: center; /* Centraliza a imagem horizontalmente */
+    margin-bottom: 30px;
+}
+
+.materia-ensino-medio img{
+    max-width: 600px; 
+    width: 70%;
+    height: auto;
+    display: block;
+        margin-top: 10%;
+
+}
+
+.conteudo {
+  width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Reduzi o gap (espaço). Pode colocar 10px ou 15px se quiser mais perto */
+    gap: -80px; 
+    flex-wrap: wrap;
+    margin-top: -80px;       /* Ajuste o espaço entre o título e as matérias aqui */
+}
+
+.conteudo a {
+   /* Aumentei a largura para elas ocuparem melhor a tela */
+    width: 30%; 
+    max-width: 240px; /* Tamanho máximo para não ficarem gigantes */
+    min-width: 150px;
+    display: inline-block;
+    text-decoration: none; /* Remove qualquer sublinhado padrão do navegador */
+}
+
+.conteudo img{
+   width: 85%;          /* Garante que a imagem preencha todo o espaço que demos acima */
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.conteudo img:hover {
+    transform: translateY(-8px); /* Faz a imagem "pular" levemente para cima */
+    /* Se preferir que ela aumente de tamanho em vez de subir, use: transform: scale(1.05); */
+}
+
+.materia-ensino-medio2{
+width: 100%;          /* Faz o container ocupar a largura toda */
+    display: flex;        /* Usa flexbox para centralizar o conteúdo */
+    justify-content: center; /* Centraliza a imagem horizontalmente */
+    margin-bottom: 30px;
+    margin-top: 10%;
+}
+
+.materia-ensino-medio2 img{
+    max-width: 600px; 
+    width: 70%;
+    height: auto;
+    display: block;
+}
+
+.conteudo2 {
+ width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;            /* Espaço entre os botões (aumente se quiser mais afastado) */
+    flex-wrap: wrap;
+    margin-top: -80px;    /* Ajuste o espaço entre o título e as matérias aqui */
+}
+
+.conteudo2 a {
+   /* Aumentei a largura para elas ocuparem melhor a tela */
+   width: 22%;           /* 22% é perfeito para caberem 4 itens lado a lado */
+    max-width: 280px;     /* Aumentei para ficarem bem maiores na tela do PC */
+    min-width: 180px;     /* Tamanho mínimo para não sumirem no celular */
+    display: inline-block;
+    text-decoration: none;/* Remove qualquer sublinhado padrão do navegador */
+}
+
+.conteudo2 img{
+   width: 100%;          /* Garante que a imagem preencha todo o espaço que demos acima */
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.conteudo2 img:hover {
+    transform: translateY(-8px); /* Faz a imagem "pular" levemente para cima */
+    }
+
+.secao-softskills {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 80px; /* Dá um respiro da seção anterior */
+    margin-bottom: 80px;
+    width: 100%;
+        margin-top: 10%;
+
+}
+
+/* Espaço entre a imagem do título e os botões */
+.softskills {
+    margin-bottom: 40px; 
+}
+
+/* Ajuste de tamanho da imagem do título (mude se achar muito grande/pequena) */
+.softskills img {
+    max-width: 400px;
+    height: auto;
+        margin-top: 10%;
+
+}
+
+/* Caixa que segura todas as linhas de skills */
+.container-skills {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px; /* Espaço na vertical (entre as linhas) */
+}
+
+/* Cada linha de pílulas */
+.linha-skills {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Espaço na horizontal (entre uma pílula e outra) */
+    flex-wrap: wrap; /* Se a tela do celular for pequena, joga pra baixo */
+}
+
+/* Estilo individual de cada pílula (Botãozinho) */
+.skill-tag {
+    background-color: #df9e9d; /* Cor rosa antigo inspirada no seu layout */
+    color: #ffffff; /* Letra branca */
+    padding: 12px 35px; /* Altura e Largura do botão */
+    border-radius: 50px; /* Deixa as bordas totalmente redondas */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05); /* Sombrinha bem de leve (opcional) */
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    cursor: default; /* Mostra o cursor normal de seta, já que não é um link clicável */
+}
+
+/* Efeito ao passar o mouse por cima (Hover) pra ficar mais interativo */
+.skill-tag:hover {
+    transform: scale(1.05); /* Aumenta 5% de tamanho */
+    background-color: #d698a0; /* Deixa a cor um pouquinho mais escura */
+}
+
+.curriculo{
+    display: flex;
+    align-items: center;       /* Alinha os itens perfeitamente no meio (verticalmente) */
+    justify-content: center;   /* Centraliza o conjunto todo na tela (horizontalmente) */
+    gap: 80px;                 /* Dá um espaço de 80px entre o texto e as fotos */
+    margin-top: 15%;          /* Dá um respiro em relação ao botão de cima */
+    flex-wrap: wrap;           /* Se a tela for pequena, joga o quadro pra baixo automaticamente */
+    padding: 0 5%;
+}
+
+.curriculo img{
+    max-width: 400px; /* Você pode aumentar ou diminuir esse valor para ajustar o tamanho do título */
+    height: auto;
+}
+
+.bloco-fotos-polaroid {
+    position: relative; /* Importante para segurar as fotos dentro dessa área */
+    width: 100%;
+    max-width: 550px; /* Largura máxima do quadro verde */
+    height: 450px; /* Altura do quadro verde */
+    margin: 40px; /* Uma margem para as fotos não baterem nos textos vizinhos */
+}
+
+/* O retângulo verde de fundo */
+.fundo-verde {
+    background-color: #a9bc8e; /* Cor verde do seu layout */
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* Estilo base da borda branca das fotos (Polaroid) */
+.polaroid {
+    background-color: #ffffff;
+    padding: 12px 12px 40px 12px; /* Borda branca (a parte de baixo é maior = 40px) */
+    position: absolute;
+    box-shadow: 2px 8px 25px rgba(0, 0, 0, 0.15); /* Sombreado para dar volume */
+}
+
+/* Garante que a foto preencha a borda certinho */
+.imagem-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* =========================================
+   POSICIONAMENTO INDIVIDUAL
+   ========================================= */
+
+/* Foto da Esquerda (Inferior) */
+.foto-inferior-esq {
+    width: 320px; /* Tamanho da foto maior */
+    bottom: 20px; 
+    left: -40px; /* Puxa a foto para fora do quadro verde na esquerda */
+    transform: rotate(-4deg); /* Inclina para a esquerda */
+    z-index: 2;
+}
+
+/* Foto da Direita (Superior) */
+.foto-superior-dir {
+    width: 240px; /* Tamanho da foto menor */
+    top: -30px; /* Puxa a foto para fora do quadro verde em cima */
+    right: 10px;
+    transform: rotate(6deg); /* Inclina para a direita */
+    z-index: 3;
+}
+
+/* =========================================
+   DETALHES (FITAS E LAÇO)
+   ========================================= */
+
+/* Fita Adesiva (Washi Tape) */
+.fita-adesiva {
+    background-color: rgba(238, 232, 195, 0.95); /* Cor amarelinha meio transparente */
+    width: 80px;
+    height: 25px;
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+/* Inclinação das fitas */
+.fita-esq { transform: translateX(-50%) rotate(-3deg); }
+.fita-dir { transform: translateX(-50%) rotate(3deg); }
+
+/* Laço Rosa */
+.laco-rosa {
+    position: absolute;
+    top: -50px; /* Puxa pra cima da foto */
+    right: -40px; /* Puxa pro lado de fora da foto */
+    width: 120px; /* Tamanho do arquivo do laço */
+    z-index: 15;
+    transform: rotate(15deg); /* Dá uma giradinha no laço */
+}
+
+.coluna-texto-botao {
+    display: flex;
+    flex-direction: column; /* Coloca um embaixo do outro */
+    align-items: center;    /* Centraliza o botão em relação à imagem */
+    margin-top: 40px;       /* Alinha com o topo do quadro verde (ajuste se precisar) */
+    margin-top: -170px;
+}
+
+/* Tamanho da imagem do texto "Curriculo Naiara" */
+.coluna-texto-botao img {
+    max-width: 500px;
+    height: auto;
+}
+
+/* Ajusta o container do botão para ele não ficar com margens gigantes agora que está sob o texto */
+.coluna-texto-botao .container-botao {
+margin-top: -50px;
+margin-bottom: 0;
+}
+
+/* =========================================
+   SEÇÃO DE CONTATO E PLAYER DE MÚSICA
+   ========================================= */
+
+.page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Faz as caixas descerem até o chão do container */
+    padding: 60px 20px 0 20px; /* Zero espaço embaixo para grudar na barra rosa */
+    width: 100%;
+    margin-top: 10%;
+}
+
+.card-container {
+    display: flex;
+    gap: 80px;
+    max-width: 900px;
+    width: 100%;
+    align-items: flex-end; /* Alinha o quadro verde perfeitamente pela base */
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+/* --- LADO ESQUERDO (Painel Verde) --- */
+.left-panel {
+    background-color: #aebd94; /* Cor verde salva */
+    border-radius: 20px 20px 0 0; /* Base fica quadrada para emendar na barra rosa */
+    width: 380px;
+    height: 500px;
+    padding: 50px 40px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+.img-titulo-contato {
+    width: 90%; 
+    margin: 0 auto 50px auto;
+    display: block;
+    z-index: 2;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 2; 
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 18px;
+    font-weight: 400; 
+}
+
+.info-item i {
+    font-size: 26px;
+}
+
+/* Imagem das Flores */
+.flowers-img {
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- LADO DIREITO (Perfil e Player) --- */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 330px;
+    margin-bottom: 60px; /* Segura a sua foto flutuando acima da barra rosa */
+}
+
+/* Imagem do Laço */
+.ribbon-img {
+    position: absolute;
+    top: -50px;
+    left: -40px;
+    width: 140px;
+    z-index: 10;
+}
+
+.profile-wrapper {
+    width: 100%;
+    height: 330px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Estilo da Foto de Perfil */
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.name {
+    color: #e5aeb8; 
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* --- PLAYER DE MÚSICA --- */
+.music-player {
+    width: 100%;
+}
+
+.progress-bar {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    background-color: #f1d4d9; 
+    border-radius: 3px;
+    margin-bottom: 20px;
+}
+
+.progress-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%; 
+    background-color: #e5aeb8; 
+    border-radius: 3px;
+}
+
+.progress-thumb {
+    position: absolute;
+    top: 50%;
+    left: 30%; 
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    background-color: #e5aeb8;
+    border-radius: 50%;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e5aeb8;
+    font-size: 20px;
+}
+
+.play-btn {
+    font-size: 45px; 
+    font-weight: 300;
+}
+
+/* --- BARRA ROSA NO RODAPÉ --- */
+.bottom-pink-bar {
+    height: 80px;
+    background-color: #d197a1; 
+    width: 100%;
+    margin-top: 0; /* Sem espaço em cima: conecta com o quadro verde perfeitamente */
+}
+
+/* --- ESTÉTICA DO PLAYER --- */
+.music-player {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Barra rosa fina conforme a foto */
+.progress-bar {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background-color: #f1d4d9; 
+    border-radius: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.progress-track {
+    position: absolute;
+    height: 100%;
+    width: 0%;
+    background-color: #e5aeb8;
+    border-radius: 10px;
+}
+
+.progress-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background-color: #e5aeb8;
+    border-radius: 50%;
+}
+
+/* Centralização do botão Play */
+.controls-simple {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* O círculo rosa em volta do play */
+.play-outline {
+    width: 55px;
+    height: 55px;
+    border: 2px solid #e5aeb8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #e5aeb8;
+    transition: 0.3s;
+}
+
+.play-outline:hover {
+    background-color: #fdf2f4;
+}
+
+#iconePlay {
+    font-size: 22px;
+    margin-left: 4px; /* Ajuste para o triângulo parecer no centro */
+}
+
+/* =========================================
+   SEÇÃO DE CONTATO E PLAYER DE MÚSICA
+   ========================================= */
+
+.page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Faz as caixas descerem até o chão do container */
+    padding: 60px 20px 0 20px; /* Zero espaço embaixo para grudar na barra rosa */
+    width: 100%;
+}
+
+.card-container {
+    display: flex;
+    gap: 80px;
+    max-width: 900px;
+    width: 100%;
+    align-items: flex-end; /* Alinha o quadro verde perfeitamente pela base */
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+/* --- LADO ESQUERDO (Painel Verde) --- */
+.left-panel {
+    background-color: #aebd94; /* Cor verde salva */
+    border-radius: 20px 20px 0 0; /* Base fica quadrada para emendar na barra rosa */
+    width: 380px;
+    height: 500px;
+    padding: 50px 40px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+.img-titulo-contato {
+    width: 90%; 
+    margin: 0 auto 50px auto;
+    display: block;
+    z-index: 2;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 2; 
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 18px;
+    font-weight: 400; 
+}
+
+.info-item i {
+    font-size: 26px;
+}
+
+/* Imagem das Flores */
+.flowers-img {
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- LADO DIREITO (Perfil e Player) --- */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 330px;
+    margin-bottom: 60px; /* Segura a sua foto flutuando acima da barra rosa */
+}
+
+/* Imagem do Laço */
+.ribbon-img {
+    position: absolute;
+    top: -50px;
+    left: -40px;
+    width: 140px;
+    z-index: 10;
+}
+
+.profile-wrapper {
+    width: 100%;
+    height: 330px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Estilo da Foto de Perfil */
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.name {
+    color: #e5aeb8; 
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* --- PLAYER DE MÚSICA --- */
+.music-player {
+    width: 100%;
+}
+
+.progress-bar {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    background-color: #f1d4d9; 
+    border-radius: 3px;
+    margin-bottom: 20px;
+}
+
+.progress-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%; 
+    background-color: #e5aeb8; 
+    border-radius: 3px;
+}
+
+.progress-thumb {
+    position: absolute;
+    top: 50%;
+    left: 30%; 
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    background-color: #e5aeb8;
+    border-radius: 50%;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e5aeb8;
+    font-size: 20px;
+}
+
+.play-btn {
+    font-size: 45px; 
+    font-weight: 300;
+}
+
+/* --- BARRA ROSA NO RODAPÉ --- */
+.bottom-pink-bar {
+    height: 80px;
+    background-color: #d197a1; 
+    width: 100%;
+    margin-top: 0; /* Sem espaço em cima: conecta com o quadro verde perfeitamente */
+}
+
+/* --- PLAYER ABAIXO DO NOME --- */
+.music-player-minimal {
+    width: 100%;
+}
+
+.progress-bar {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background-color: #f1d4d9; 
+    border-radius: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.progress-track {
+    position: absolute;
+    height: 100%;
+    width: 0%;
+    background-color: #e5aeb8;
+    border-radius: 10px;
+}
+
+.progress-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background-color: #e5aeb8;
+    border-radius: 50%;
+}
+
+.single-control {
+    display: flex;
+    justify-content: center;
+}
+
+/* Botão de Play Circular Rosa */
+.play-circle-btn {
+    width: 55px;
+    height: 55px;
+    border: 2px solid #e5aeb8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #e5aeb8;
+    transition: 0.3s;
+}
+
+.play-circle-btn:hover {
+    background-color: #fdf2f4;
+}
+
+#simboloPlay {
+    font-size: 20px;
+    margin-left: 3px; /* Ajuste visual do triângulo */
+}
+
